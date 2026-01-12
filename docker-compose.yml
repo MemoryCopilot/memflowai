@@ -1,0 +1,14 @@
+services:
+  neo4j:
+    image: neo4j:5.26.16
+    volumes:
+        - ./db/logs:/logs
+        - ./db/config:/config
+        - ./db/data:/data
+        - ./db/plugins:/plugins
+    environment:
+        - NEO4J_AUTH=neo4j/12345678  # 初始用户名/密码
+    ports:
+      - "7888:7474"
+      - "7999:7687"
+    restart: unless-stopped
